@@ -11,19 +11,19 @@
 
     private var longGap: float;             default longGap = 1.5f;
     private var shortGap: float;            default shortGap = 0.3f;
-    private var alertVibeDuration: float;   default alertVibeDuration = 0.15f;  // On threshold crossed.
-    private var healthVibeDuration: float;  default healthVibeDuration = 0.03f; // Heartbeat vibe.
+    private var alertVibeDuration: float;   default alertVibeDuration = 0.25f;  // On threshold crossed.
+    private var healthVibeDuration: float;  default healthVibeDuration = 0.06f; // Heartbeat vibe.
 
     // 0 = Very Light; 1 = Light; 2 = Hard; 3 = Very Hard.
     private var alertVibeIntensity: int;    default alertVibeIntensity = 3;    // On threshold crossed.
-    private var healthVibeIntensity: int;   default healthVibeIntensity = 1;   // Heartbeat vibe.
+    private var healthVibeIntensity: int;   default healthVibeIntensity = 2;   // Heartbeat vibe.
 
     private function Vibrate(intensity: int, duration: float) {
         switch (intensity) {
-            case 3: theGame.VibrateControllerVeryHard(duration); break;
-            case 2: theGame.VibrateControllerHard(duration); break;
-            case 1: theGame.VibrateControllerLight(duration); break;
-            default: theGame.VibrateControllerVeryLight(duration); break;
+            case 3: theGame.VibrateController(1.00, 1.00, duration); break;
+            case 2: theGame.VibrateController(0.75, 0.75, duration); break;
+            case 1: theGame.VibrateController(0.50, 0.50, duration); break;
+            default: theGame.VibrateController(0.25, 0.25, duration); break;
         }
     }
 
@@ -89,7 +89,7 @@
             pulseTimer -= dt;                                       // Countdown to next pulse using delta time.
 
             if (doubleVibe && pulseTimer <= 0.0f) {                 // Second pulse.
-                Vibrate(2, healthVibeDuration);   
+                Vibrate(3, healthVibeDuration);   
                 pulseTimer = longGap;                               // reset for next full cycle.
                 doubleVibe = false;  
             }
