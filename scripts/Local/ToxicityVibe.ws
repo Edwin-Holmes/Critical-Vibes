@@ -1,4 +1,4 @@
-class W3Effect_ToxicityVibe extends CBaseGameplayEffect {
+﻿class W3Effect_ToxicityVibe extends CBaseGameplayEffect {
     default effectType = EET_ToxicityVibe;
     default isPositive = false;
     default isNeutral = true;

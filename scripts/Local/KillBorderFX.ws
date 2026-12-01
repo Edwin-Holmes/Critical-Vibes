@@ -1,4 +1,4 @@
-@wrapMethod(CR4Player) function PlayHitEffect(damageAction : W3DamageAction) {
+﻿@wrapMethod(CR4Player) function PlayHitEffect(damageAction : W3DamageAction) {
     if (false) {
         wrappedMethod(damageAction);
     }

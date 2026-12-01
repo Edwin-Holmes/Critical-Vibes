@@ -1,4 +1,4 @@
-class W3Effect_LowHealthVibe extends CBaseGameplayEffect {
+﻿class W3Effect_LowHealthVibe extends CBaseGameplayEffect {
     default effectType = EET_LowHealthVibe;
     default isPositive = false;
     default isNeutral = true;
